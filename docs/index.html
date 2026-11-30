@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Spam Detection Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Email Spam Detection System</h1>
+        <p>Kalman Filter | Hidden Markov Model | Dynamic Bayesian Network</p>
+    </header>
+
+    <main>
+
+        <!-- SUMMARY CARDS -->
+        <section class="summary-container">
+
+            <div class="summary-card">
+                <h3>Total Emails</h3>
+                <p id="totalEmails">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Spam Emails</h3>
+                <p id="spamEmails">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Ham Emails</h3>
+                <p id="hamEmails">0</p>
+            </div>
+
+            <div class="summary-card">
+                <h3>Best Accuracy</h3>
+                <p id="bestAccuracy">0%</p>
+            </div>
+
+        </section>
+
+        <!-- LIVE EMAIL PREDICTION -->
+        <section class="panel">
+
+            <h2>Live Email Spam Prediction</h2>
+
+            <p>Enter an email message to classify it using the three trained algorithms.</p>
+
+            <form id="predictionForm">
+
+                <textarea
+                    id="emailInput"
+                    placeholder="Enter your email content here..."
+                    rows="5"
+                    required
+                ></textarea>
+
+                <button type="submit" id="predictButton">
+                    Predict Email
+                </button>
+
+            </form>
+
+            <p id="predictionStatus" role="status"></p>
+
+            <div id="livePredictionResults" hidden>
+
+                <h3>Prediction Results</h3>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Algorithm</th>
+                                <th>Prediction</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="livePredictionTable"></tbody>
+                    </table>
+                </div>
+
+                <p id="kalmanDetails"></p>
+
+            </div>
+
+        </section>
+
+        <!-- ALGORITHM PERFORMANCE -->
+        <section class="panel">
+
+            <h2>Algorithm Performance Comparison</h2>
+
+            <canvas id="performanceChart"></canvas>
+
+        </section>
+
+        <!-- MODEL EVALUATION -->
+        <section class="panel">
+
+            <h2>Model Evaluation Metrics</h2>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Algorithm</th>
+                            <th>Accuracy</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>F1 Score</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="comparisonTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- HISTORICAL PREDICTION RECORDS -->
+        <section class="panel">
+
+            <h2>Email Spam Prediction Records</h2>
+
+            <div class="filter-container">
+
+                <input
+                    type="text"
+                    id="searchEmail"
+                    placeholder="Search email..."
+                >
+
+                <select id="filterCategory">
+                    <option value="All">All Categories</option>
+                    <option value="Spam">Spam</option>
+                    <option value="Ham">Ham</option>
+                </select>
+
+            </div>
+
+            <p id="recordCount"></p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Email</th>
+                            <th>Actual Category</th>
+                            <th>Kalman Filter</th>
+                            <th>HMM</th>
+                            <th>DBN</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="predictionTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Email Spam Detection System | Machine Learning Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
