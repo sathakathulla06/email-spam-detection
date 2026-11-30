@@ -101,10 +101,12 @@ async function initializeDashboard() {
 
     try {
 
-        const comparisonData = await loadCSV("../model_comparison.csv");
+        // UPDATED CSV PATH
+        const comparisonData = await loadCSV("model_comparison.csv");
 
+        // UPDATED CSV PATH
         predictionRecords = await loadCSV(
-            "../email_spam_test_predictions.csv"
+            "email_spam_test_predictions.csv"
         );
 
         displaySummary(predictionRecords, comparisonData);
@@ -220,7 +222,6 @@ function formatMetric(value) {
    6. HISTORICAL PREDICTION TABLE
 ========================================= */
 
-
 function displayPredictions(records) {
 
     const table = document.getElementById("predictionTable");
@@ -324,7 +325,6 @@ document.getElementById("filterCategory").addEventListener(
    8. PERFORMANCE CHART
 ========================================= */
 
-
 function createPerformanceChart(comparison) {
 
     const canvas = document.getElementById("performanceChart");
@@ -409,7 +409,6 @@ function createPerformanceChart(comparison) {
         }
     });
 }
-
 
 
 /* =========================================
