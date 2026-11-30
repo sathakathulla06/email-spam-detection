@@ -1,7 +1,7 @@
 
 name: Deploy Email Spam Detection Dashboard
 
-on:
+'on':
   push:
     branches:
       - main
